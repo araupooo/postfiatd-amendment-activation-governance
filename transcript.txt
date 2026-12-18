@@ -1,0 +1,48 @@
+$ bash run_all.sh
+README.md: OK
+EVIDENCE-INDEX.md: OK
+SAFETY-BOUNDARY.md: OK
+ENVIRONMENT.md: OK
+harness/model.py: OK
+evidence/harness.log: OK
+case=threshold-prefix-256-validations category=acceptance input={"fix": false, "trusted": 256} observed=204 expected=204 status=PASS sha256=7883248636f138c1a14ed9cc34547cc5edb0504d1c29ed8872377cc6bfc0e400
+case=threshold-postfix-100-validations category=acceptance input={"fix": true, "trusted": 100} observed=67 expected=67 status=PASS sha256=3a63a99189b92f63bcfc8cef343b67635ade137e43cc2b7395e50c3508c105cd
+case=threshold-postfix-35-validations category=acceptance input={"fix": true, "trusted": 35} observed=23 expected=23 status=PASS sha256=5bf47093e6bf4f327a11cbf24bacb962bf5fe688053c4d89e47c7e8dcd0986c2
+case=threshold-floor-minimum-one category=acceptance input={"fix": true, "trusted": 1} observed=1 expected=1 status=PASS sha256=76010b70af49a04676abe1d3c16072f47564eb935399782a806906ab88975971
+case=majority-time-two-weeks category=acceptance input={"defaultAmendmentMajorityTime": "weeks{2}"} observed=1209600 expected=1209600 status=PASS sha256=bd5aa6d7c2db5691ddc7698c737d27269cc06e90a0c749a0b2e5ccd4c3712ffd
+case=postfix-at-threshold-fails category=negative input={"fix": true, "trusted": 100, "votes": 67} observed=False expected=False status=PASS sha256=45a60381b969280066268e3112ae51ff99b4d3d76c64ea09495123920c990dd9
+case=postfix-above-threshold-passes category=acceptance input={"fix": true, "trusted": 100, "votes": 68} observed=True expected=True status=PASS sha256=5020ca6182900595d1eb5c0d0ac71218dfc73cc0aa8e601bbe3924db75e128fa
+case=below-threshold-fails category=negative input={"fix": true, "trusted": 100, "votes": 50} observed=False expected=False status=PASS sha256=a344078c60492160402b447c76757775697fbc764f7c0f99fa9179b8c6b830fd
+case=prefix-at-threshold-passes-legacy category=acceptance input={"fix": false, "trusted": 256, "votes": 204} observed=True expected=True status=PASS sha256=e88c2a0cccca8343825aec2f90f6f2188e3a7cd84e918e6c4e7d55d6e013d1a2
+case=single-validator-exception category=acceptance input={"fix": true, "trusted": 1, "votes": 1} observed=True expected=True status=PASS sha256=4183d2ac9a26f79028718af2ccd843779b18adbc54ac462342d64e85b4dbf8fb
+case=unknown-feature-id-never-passes category=negative input={"fix": true, "known": false, "trusted": 100, "votes": 100} observed=False expected=False status=PASS sha256=18067a9d43a5b644c5827582d6b0a453cb9f27e260ce5b9a80ff53de7514ffea
+case=zero-votes-fails category=negative input={"fix": true, "trusted": 35, "votes": 0} observed=False expected=False status=PASS sha256=e57030a4b1f0eca3fb5e8274f5b825a6fdab8668d63d31a99c395d2716d8449b
+case=got-majority-action category=acceptance input={"ledger_majority": false, "val_majority": true, "vote_up": true} observed=action:tfGotMajority=0x00010000 expected=action:tfGotMajority=0x00010000 status=PASS sha256=5b0747aac05875ee09c0fdc6bd4664af3e9cea9aa49498a6f314d3b2ad6202f5
+case=got-majority-blocked-by-local-veto category=negative input={"ledger_majority": false, "val_majority": true, "vote_up": false} observed=action:none expected=action:none status=PASS sha256=d5a3a42767769cc0029f7e4df979b2b3a97c6aba4ad349df8339c9c96f97d481
+case=lost-majority-action category=negative input={"ledger_majority": true, "val_majority": false} observed=action:tfLostMajority=0x00020000 expected=action:tfLostMajority=0x00020000 status=PASS sha256=5948416d8cb93c87af4ad4ea46e51dc944512fde78769b806cc0c94e2d8c3604
+case=majority-held-two-weeks-enables category=acceptance input={"held_long_enough": true, "ledger_majority": true, "vote_up": true} observed=action:enable=0 expected=action:enable=0 status=PASS sha256=ff986d8fd07323a49b64bc33a8114822ca750e0d930400ad1b7c37c53c74be5c
+case=majority-held-but-vetoed-no-enable category=negative input={"held_long_enough": true, "ledger_majority": true, "vote_up": false} observed=action:none expected=action:none status=PASS sha256=e96d4afea95d30f92c162bd1f2cd8e54edcd7b4cef1de3225b63a2209ca75aa8
+case=majority-not-held-long-enough-waits category=negative input={"held_long_enough": false, "ledger_majority": true, "vote_up": true} observed=action:none expected=action:none status=PASS sha256=c95c2492575a6e04e7b1acc09bf5c9678b9924276bb07f9ba76624244418b323
+case=already-enabled-skipped category=negative input={"enabled": true} observed=skip:already-enabled expected=skip:already-enabled status=PASS sha256=f6c3f6428f39b9b46b901571be93408f250f49b6191b740aaa0ef5364f111c76
+case=veto-up-vote-succeeds category=acceptance input={"vote": "up"} observed=True expected=True status=PASS sha256=90886cd75f63402062a7292d0be3a2e411b739edf3dbefdd6866bfeef59a7ad8
+case=veto-again-noop category=negative input={"vote": "down"} observed=False expected=False status=PASS sha256=7aaa98ca709e22f22443dd6a2359025d94900bac10721f7f5edf70a51279edda
+case=unveto-restores-up category=acceptance input={"vote": "down"} observed=True expected=True status=PASS sha256=5dfe78849dd05b3bc743d5ef3c54729a394faa7fba925b8de0ecc090526972db
+case=unveto-unknown-amendment-fails category=negative input={"known": false} observed=False expected=False status=PASS sha256=3f2a263a269c70ebc022d73d2356952d50750b2217d2f5b85693727c1e900b20
+case=enable-first-time category=acceptance input={"enabled": false} observed=True expected=True status=PASS sha256=543856299d6370fd5527b3e0a5363c9106fac3a0ba66018657c126f34945eb4a
+case=double-activation-noop category=negative input={"enabled": true} observed=False expected=False status=PASS sha256=d1f21cb82de82caa15a04c26319dbbf2588c2ef6ed88f8e6b56c12f4d6c5c851
+case=unsupported-enable-flags-node category=negative input={"supported": false} observed=True expected=True status=PASS sha256=5440f335e7d2cbf5b80b60969f89acad84bb5be71cbadfd922d0c7fc8df74b0d
+case=no-disable-path-enabled-stays category=negative input={"disable_api": null, "enabled": true} observed=True expected=True status=PASS sha256=2698cddc22841ae916551429f4ed58fe47e7ba5a75ef6e26e474e4c5ba4aa7a5
+case=manifest-README.md category=integrity input={"file": "README.md", "sha256": "979232feec0381fc34b9ddb6b62ae0746868726bad5e4462c2e0d6c0daebf315"} observed=979232feec0381fc34b9ddb6b62ae0746868726bad5e4462c2e0d6c0daebf315 expected=979232feec0381fc34b9ddb6b62ae0746868726bad5e4462c2e0d6c0daebf315 status=PASS sha256=0480ef6e7698d3d7151f88d4b08ce038bada96592133b5e203a23d5831a82a4c
+case=manifest-EVIDENCE-INDEX.md category=integrity input={"file": "EVIDENCE-INDEX.md", "sha256": "24b928b3deab11f7c63073e57f2a20cc03f5547ba71e31fae028c063d397ffdd"} observed=24b928b3deab11f7c63073e57f2a20cc03f5547ba71e31fae028c063d397ffdd expected=24b928b3deab11f7c63073e57f2a20cc03f5547ba71e31fae028c063d397ffdd status=PASS sha256=a8172eaa408284d758326149d7674cb247783dc6877a527b8d8aa6eb570879f7
+case=manifest-SAFETY-BOUNDARY.md category=integrity input={"file": "SAFETY-BOUNDARY.md", "sha256": "641b6b064d436c8aa060d508ce642c0ba016a558cab124c1d4f1efc292499717"} observed=641b6b064d436c8aa060d508ce642c0ba016a558cab124c1d4f1efc292499717 expected=641b6b064d436c8aa060d508ce642c0ba016a558cab124c1d4f1efc292499717 status=PASS sha256=3ec43f14ac223913704cba7a30ab740b5c823640280d9090dedff636137f1d59
+case=manifest-tamper-detected category=integrity input={"file": "README.md", "tampered_sha256": "b6809fa69e09777d33c94bb9a257ac5e48d086d609f9f56804ecabb193e44a2d"} observed=True expected=True status=PASS sha256=d2fdaa0c0b2331092292e8d90070d13434cd428d5a00790179ecc593c7f10740
+manifest-tamper recorded=979232feec0381fc34b9ddb6b62ae0746868726bad5e4462c2e0d6c0daebf315 actual=b6809fa69e09777d33c94bb9a257ac5e48d086d609f9f56804ecabb193e44a2d
+cases=31 passed=31
+harness=PASS
+README.md: OK
+EVIDENCE-INDEX.md: OK
+SAFETY-BOUNDARY.md: OK
+ENVIRONMENT.md: OK
+harness/model.py: OK
+evidence/harness.log: OK
+exit_status=0
